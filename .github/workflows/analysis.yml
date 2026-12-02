@@ -1,10 +1,9 @@
 name: Satellite change analysis
 
-# Daily Sentinel-1/2 change screening of the watch areas + top news hotspots,
-# and on-demand analyses requested through issues labelled "analysis-request".
+# Sentinel-1/2 change screening of the watch areas + top news hotspots (from the last
+# "Live feeds" run), and analyses requested through issues labelled "analysis-request".
+# Manual only: run it from the Actions tab or with `gh workflow run analysis.yml`.
 on:
-  schedule:
-    - cron: "20 3 * * *"
   workflow_dispatch:
     inputs:
       only:

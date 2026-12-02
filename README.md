@@ -1,10 +1,10 @@
 # Mideast INT 2026
 
 An open-source situational-awareness web app for the Middle East, served by **GitHub Pages**.
-A scheduled **GitHub Actions** pipeline keeps the data current.
+Data are collected by **GitHub Actions** workflows that run **only when started manually**. Nothing runs on a schedule.
 
 It replaces the earlier `mideast` (Streamlit) and `mideast2` (Dash) apps, which needed a Python server.
-This version is a static page plus scheduled data jobs, so there is no server to run, and API keys stay
+This version is a static page plus on-demand data jobs, so there is no server to run, and API keys stay
 in GitHub Secrets instead of a local `credentials.json`.
 
 ## What it does
@@ -43,11 +43,22 @@ watch areas), shareable URLs (map view, panel, layers and selected area are kept
 ## How it runs
 
 ```
-GitHub Actions (cron)                 data branch (single force-pushed commit)      GitHub Pages
- live.yml      every 30 min ──► live/flights.json, vessels.json, news.json …  ──┐
- analysis.yml  daily 03:20  ──► analyses/<area>/*.png, meta.json, index.json  ──┼─► web/ + data/  →  site
- analysis.yml  on issue     ──► analyses/req_*/…  (owner/collaborator requests) ┘
+You start a workflow (Actions tab or gh CLI)     data branch (single force-pushed commit)      GitHub Pages
+ Live feeds                 (~2 min)  ──► live/flights.json, vessels.json, news.json …  ──┐
+ Satellite change analysis  (~30 min) ──► analyses/<area>/*.png, meta.json, index.json  ──┼─► web/ + data/  →  site
+ analysis-request issue (collaborators) ► analyses/req_*/…                              ──┘
 ```
+
+Refresh the data:
+
+```bash
+gh workflow run live.yml     -R ShaneM73/mideast-2026   # aircraft, ships, news hotspots, Hormuz
+gh workflow run analysis.yml -R ShaneM73/mideast-2026   # Sentinel change screening (uses the last live run's hotspots)
+```
+
+The site shows each snapshot's age in the header and reloads the data on its own once a run has published. A push to
+`main` only redeploys the site with the stored data; it downloads nothing. The page itself never starts a workflow,
+because that would need a GitHub token inside a public page.
 
 * `web/`: the static app (Leaflet; vanilla ES modules; no build step).
 * `pipeline/`: Python data jobs (`feeds_flights.py`, `feeds_vessels.py`, `feeds_news.py`, `sentinel_change.py`,
@@ -63,7 +74,7 @@ GitHub Actions (cron)                 data branch (single force-pushed commit)  
    * `OPENSKY_CLIENT_ID` / `OPENSKY_CLIENT_SECRET` (OAuth2 API client), or legacy `OPENSKY_USERNAME` / `OPENSKY_PASSWORD`.
      Without them OpenSky is queried anonymously, with adsb.lol/adsb.fi as fallbacks.
 3. Create the label `analysis-request` (used by the request button).
-4. Run **Live feeds** and then **Satellite change analysis** once from the Actions tab.
+4. Run **Live feeds**, then **Satellite change analysis**, from the Actions tab whenever you want fresh data.
 
 ### Local preview
 

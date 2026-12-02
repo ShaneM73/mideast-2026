@@ -328,8 +328,8 @@ export class ChangeLab {
   _renderAnalyses(body) {
     const idx = this.index;
     if (!this.aois.length) {
-      body.innerHTML = `<div class="callout info">No pipeline analyses published yet. They are produced daily by the GitHub Actions
-        workflow <code>analysis.yml</code>. Meanwhile, use <b>Live imagery</b>.</div>`;
+      body.innerHTML = `<div class="callout info">No pipeline analyses published yet. Run the GitHub Actions workflow
+        <a href="https://github.com/${REPO}/actions/workflows/analysis.yml" target="_blank" rel="noopener">Satellite change analysis</a>. Meanwhile, use <b>Live imagery</b>.</div>`;
       return;
     }
     const a = this.selected;
