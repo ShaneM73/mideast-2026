@@ -1,0 +1,12 @@
+# generated data (published from the `data` branch, never committed to main)
+web/data/
+_site/
+datastore/
+request.yaml
+# secrets
+credentials*.json
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
