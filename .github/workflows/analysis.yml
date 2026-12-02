@@ -85,9 +85,6 @@ jobs:
     concurrency:
       group: publish
       cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -105,14 +102,33 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  answer:
+    needs: [analyse, deploy]
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
       - name: Answer the request
-        if: github.event_name == 'issues'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUM: ${{ github.event.issue.number }}
-          URL: ${{ steps.deploy.outputs.page_url }}
+          URL: ${{ needs.deploy.outputs.page_url }}
           AOI: ${{ needs.analyse.outputs.aoi_id }}
         run: |
           gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "Analysis finished: ${URL}#p=change&aoi=${AOI}"
