@@ -1,9 +1,9 @@
 name: Live feeds
 
 # Aircraft, vessels, news hotspots and Hormuz status → data branch → GitHub Pages.
+# Manual only: run it from the Actions tab or with `gh workflow run live.yml`.
+# A push to main just redeploys the site with the data already stored (no downloads).
 on:
-  schedule:
-    - cron: "7,37 * * * *"      # every 30 min (GitHub may delay scheduled runs)
   workflow_dispatch:
   push:
     branches: [main]
@@ -39,9 +39,11 @@ jobs:
       - name: Restore data store
         run: scripts/fetch_data_branch.sh datastore
       - name: News hotspots (GDELT)
+        if: github.event_name == 'workflow_dispatch'
         run: python pipeline/feeds_news.py
         continue-on-error: true
       - name: Aircraft
+        if: github.event_name == 'workflow_dispatch'
         run: python pipeline/feeds_flights.py
         continue-on-error: true
         env:
@@ -50,13 +52,14 @@ jobs:
           OPENSKY_USERNAME: ${{ secrets.OPENSKY_USERNAME }}
           OPENSKY_PASSWORD: ${{ secrets.OPENSKY_PASSWORD }}
       - name: Vessels, SAR detections, Hormuz status
+        if: github.event_name == 'workflow_dispatch'
         run: python pipeline/feeds_vessels.py
         continue-on-error: true
         env:
           AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
           AIS_BURST_SECONDS: "60"
       - name: Persist data and build site
-        run: scripts/publish.sh datastore "live feeds"
+        run: scripts/publish.sh datastore "${{ github.event_name == 'push' && 'site update' || 'live feeds' }}"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

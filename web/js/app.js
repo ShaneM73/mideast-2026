@@ -81,6 +81,15 @@ function verdictPill() {
   return `<span class="status-pill" style="color:var(--${c})"><span class="ico">${i}</span>${esc(v.short || v.status)}</span>`;
 }
 
+function refreshBox() {
+  const wf = f => `https://github.com/${REPO}/actions/workflows/${f}`;
+  return `<details class="callout info" style="margin-top:10px"><summary>Data are refreshed on demand. How to update.</summary>
+    <ol class="small" style="padding-left:18px;margin:6px 0 0">
+      <li><a href="${wf("live.yml")}" target="_blank" rel="noopener">Live feeds</a> → <b>Run workflow</b> (≈2 min): aircraft, ships, news hotspots, Hormuz.</li>
+      <li><a href="${wf("analysis.yml")}" target="_blank" rel="noopener">Satellite change analysis</a> → <b>Run workflow</b> (≈30 min): watch areas + top hotspots from the last live run.</li>
+    </ol><div class="small muted" style="margin-top:4px">Needs write access to the repository. Or from a terminal: <code>gh workflow run live.yml -R ${REPO}</code>. This page reloads the data on its own once a run has finished.</div></details>`;
+}
+
 function renderOverview(root) {
   const n = live.news || {};
   const air = live.flights.filter(a => !a.gnd).length;
@@ -89,7 +98,7 @@ function renderOverview(root) {
   const aois = changeLab.aois;
   const flagged = aois.filter(a => (a.flags || []).reduce((t, f) => t + (f.frac || 0), 0) > 0.02);
   root.innerHTML = `
-    <div class="panel-section"><div class="panel-title"><h2>Overview</h2><span class="muted small">${new Date().toUTCString().slice(5, 22)} UTC</span></div>
+    <div class="panel-section"><div class="panel-title"><h2>Overview</h2><span class="muted small">snapshot ${ago(n.generated)}</span></div>
       <div class="kpis">
         <div class="kpi" data-go="live"><div class="label">Aircraft airborne</div><div class="value">${fmt.int(air)}</div>
           <div class="sub">${esc(live.meta.flights?.source || "—")} · ${ago(live.meta.flights?.observed)}</div></div>
@@ -101,7 +110,7 @@ function renderOverview(root) {
           <div class="sub">${flagged.length} with &gt;2% flagged as strong change</div></div>
         <div class="kpi wide" data-go="hormuz"><div class="row between"><div class="label">Strait of Hormuz</div>${verdictPill()}</div>
           <div class="sub" style="margin-top:4px">${esc(live.hormuz?.status?.verdict?.long || "Status unavailable.")}</div></div>
-      </div>
+      </div>${refreshBox()}
     </div>
     <div class="panel-section"><h3>Top news hotspots</h3><div class="list" id="ov-hs"></div>
       <button class="btn sm" style="margin-top:8px" data-go="hotspots">All hotspots →</button></div>
@@ -185,12 +194,12 @@ function renderAbout(root) {
   const row = (name, gen, cad, note) => `<tr><td>${name}</td><td><span class="dot ${freshness(gen, cad)}" style="display:inline-block"></span> ${ago(gen)}</td><td class="small muted">${note}</td></tr>`;
   root.innerHTML = `<div class="panel-section"><div class="panel-title"><h2>Methods & sources</h2></div>
     <p>An open-source situational-awareness dashboard for the Middle East. It brings together public flight, ship, news-event and
-      Copernicus Sentinel satellite data. A scheduled GitHub Actions pipeline collects the data, and the page is served by GitHub Pages.</p>
+      Copernicus Sentinel satellite data. GitHub Actions workflows, run on demand, collect the data, and the page is served by GitHub Pages.</p>
     <h3>Data freshness</h3><table class="tbl">
       ${row("Aircraft", m.flights?.observed || m.flights?.generated, CADENCE.flights, esc(m.flights?.source || ""))}
       ${row("Vessels", m.vessels?.generated, CADENCE.vessels, "AISStream · SAR · archive")}
       ${row("News", m.news?.generated, CADENCE.news, `GDELT ${m.news?.files ? m.news.files[0] + "/" + m.news.files[1] + " files" : ""}`)}
-      ${row("Satellite", changeLab.index?.generated, CADENCE.analyses, "daily pipeline")}</table></div>
+      ${row("Satellite", changeLab.index?.generated, CADENCE.analyses, "pipeline run")}</table>${refreshBox()}</div>
     <div class="panel-section"><h3>Sources</h3><ul class="small" style="padding-left:18px;margin:0">
       <li><b>Aircraft</b>: OpenSky Network state vectors, with adsb.lol and adsb.fi as fall-backs (ADS-B/MLAT). Aircraft that do not broadcast are absent.</li>
       <li><b>Vessels</b>: AISStream.io live AIS (a short sample each run, kept up to 45 min); Sentinel-1 SAR vessel detections and archived AIS for the Strait of Hormuz from the public <a href="https://huggingface.co/datasets/yasumorishima/hormuz-ais" target="_blank" rel="noopener">hormuz-ais</a> dataset.</li>
