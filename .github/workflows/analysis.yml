@@ -60,7 +60,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ERR: ${{ steps.req.outputs.error }}
           NUM: ${{ github.event.issue.number }}
-        run: gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "Could not run this request: $ERR"
+        run: |
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "Could not run this request: $ERR"
       - name: Run analysis
         env:
           ONLY: ${{ inputs.only }}
