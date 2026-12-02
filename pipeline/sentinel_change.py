@@ -42,7 +42,7 @@ from common import DATA_DIR, get_logger, load_settings, read_json, rnd, utc_now_
 log = get_logger("sentinel")
 warnings.filterwarnings("ignore", category=RuntimeWarning)   # all-NaN medians are expected
 
-VERSION = "int2026.1"
+VERSION = "int2026.2"
 # SCL classes masked out: 0 no data, 1 saturated, 3 cloud shadow, 8/9 cloud, 10 cirrus, 11 snow
 SCL_MASK = (0, 1, 3, 8, 9, 10, 11)
 # Fixed display ranges (symmetric) for change layers.
@@ -169,9 +169,12 @@ def s2_composite(items, grid):
     """Cloud-masked, offset-corrected median reflectance (0–1) for B02 B03 B04 B08 B12."""
     bands = ["B02", "B03", "B04", "B08", "B12"]
     stacks = {b: [] for b in bands}
+    water_n = obs_n = 0
     for it, ds in zip(items, _load_many(items, bands + ["SCL"], grid)):
         scl = ds["SCL"]
         mask = np.isin(scl, SCL_MASK)
+        water_n = water_n + (scl == 6)               # SCL 6 = water
+        obs_n = obs_n + ~mask
         pb = str(it.properties.get("s2:processing_baseline", "00.00"))
         offset = 1000.0 if pb >= "04.00" else 0.0
         for b in bands:
@@ -179,7 +182,10 @@ def s2_composite(items, grid):
             v = np.where((v == 0) | mask, np.nan, (v - offset) / 10000.0)
             v[v <= 0] = np.nan
             stacks[b].append(v)
-    return {b: np.nanmedian(np.stack(s), axis=0) for b, s in stacks.items()}
+    comp = {b: np.nanmedian(np.stack(s), axis=0) for b, s in stacks.items()}
+    with np.errstate(invalid="ignore", divide="ignore"):
+        comp["water"] = (water_n / np.maximum(obs_n, 1)) > 0.5   # water in most clear looks
+    return comp
 
 
 def s1_composite(items, grid):
@@ -216,13 +222,15 @@ def s1_features(c):
     return {"vv_db": vv, "vh_db": vh, "ratio_db": vv - vh}
 
 
-def stats(d: np.ndarray, rng: float) -> dict:
+def stats(d: np.ndarray, rng: float, land: np.ndarray | None = None) -> dict:
+    """Statistics of finite pixels; valid_frac is relative to land pixels when a mask is given."""
     f = d[np.isfinite(d)]
-    if f.size == 0:
+    denom = int(land.sum()) if land is not None else d.size
+    if f.size == 0 or denom == 0:
         return {"valid_frac": 0.0}
     hist, edges = np.histogram(np.clip(f, -rng, rng), bins=40, range=(-rng, rng))
     return {
-        "valid_frac": rnd(f.size / d.size, 4), "mean": rnd(f.mean(), 4),
+        "valid_frac": rnd(min(1.0, f.size / denom), 4), "mean": rnd(f.mean(), 4),
         "median": rnd(np.median(f), 4), "std": rnd(f.std(), 4),
         "p01": rnd(np.percentile(f, 1), 4), "p05": rnd(np.percentile(f, 5), 4),
         "p95": rnd(np.percentile(f, 95), 4), "p99": rnd(np.percentile(f, 99), 4),
@@ -331,13 +339,34 @@ FLAG_DEFS = [  # bit, key, label, colour
 ]
 
 
-def change_flags(d_ndvi, d_nbr, d_vv, z=3.5):
+MIN_PATCH_PX = 12       # ≈0.5 ha at 20 m pixels; smaller blobs are treated as noise
+FLAG_MIN = {"ndvi": -0.20, "nbr": -0.20, "vv": 5.0}
+
+
+def _keep_patches(m: np.ndarray, min_px: int) -> np.ndarray:
+    from scipy import ndimage
+    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n == 0:
+        return m
+    sizes = np.bincount(lab.ravel())
+    keep = sizes >= min_px
+    keep[0] = False
+    return keep[lab]
+
+
+def change_flags(d_ndvi, d_nbr, d_vv, z=3.5, min_px=MIN_PATCH_PX):
+    """A pixel is flagged only if the change is extreme for this area (robust z), large in
+    absolute terms (FLAG_MIN), and part of a patch of at least `min_px` pixels."""
     zn, zb, zv = robust_z(d_ndvi), robust_z(d_nbr), robust_z(d_vv)
     flags = np.zeros(d_ndvi.shape, dtype=np.uint8)
-    flags[(zn < -z) & (d_ndvi < -0.10)] |= 1
-    flags[(zb < -z) & (d_nbr < -0.10)] |= 2
-    flags[(zv > z) & (d_vv > 4.0)] |= 4
-    flags[(zv < -z) & (d_vv < -4.0)] |= 8
+    tests = [
+        (1, (zn < -z) & (d_ndvi <= FLAG_MIN["ndvi"])),
+        (2, (zb < -z) & (d_nbr <= FLAG_MIN["nbr"])),
+        (4, (zv > z) & (d_vv >= FLAG_MIN["vv"])),
+        (8, (zv < -z) & (d_vv <= -FLAG_MIN["vv"])),
+    ]
+    for bit, m in tests:
+        flags[_keep_patches(np.nan_to_num(m, nan=0).astype(bool), min_px)] |= bit
     return flags
 
 
@@ -396,6 +425,7 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
 
     grid = target_grid(bbox, res)
     c2b = c2r = c1b = c1r = None
+    water = None
     if s2b and s2r:
         c2b, c2r = s2_composite(s2b, grid), s2_composite(s2r, grid)
     if s1b and s1r:
@@ -416,6 +446,11 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
         save_rgb(out / "s2_recent.png", c2r["B08"], c2r["B04"], c2r["B03"], 0.0, 0.45)
         layers.update({"s2_baseline_tc": "s2_baseline_tc.png", "s2_recent_tc": "s2_recent_tc.png",
                        "s2_baseline": "s2_baseline.png", "s2_recent": "s2_recent.png"})
+        water = c2b["water"] | c2r["water"]
+        meta["water_frac"] = rnd(water.mean(), 4)
+        for f_ in (f2b, f2r):                     # indices are meaningless over water
+            for k in f_:
+                f_[k] = np.where(water, np.nan, f_[k])
         deltas["delta_ndvi"] = f2r["ndvi"] - f2b["ndvi"]
         deltas["delta_nbr"] = f2r["nbr"] - f2b["nbr"]
         meta["s2_valid_frac"] = {"baseline": rnd(np.isfinite(f2b["ndvi"]).mean(), 3),
@@ -429,13 +464,16 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
         save_rgb(out / "s1_baseline.png", f1b["vv_db"], f1b["vh_db"], f1b["ratio_db"])
         save_rgb(out / "s1_recent.png", f1r["vv_db"], f1r["vh_db"], f1r["ratio_db"])
         layers.update({"s1_baseline": "s1_baseline.png", "s1_recent": "s1_recent.png"})
-        deltas["delta_vv_db"] = f1r["vv_db"] - f1b["vv_db"]
+        dvv = f1r["vv_db"] - f1b["vv_db"]
+        if water is not None:                     # sea-state and passing ships, not land change
+            dvv = np.where(water, np.nan, dvv)
+        deltas["delta_vv_db"] = dvv
 
     cmaps = {"delta_ndvi": "RdYlGn", "delta_nbr": "RdYlGn", "delta_vv_db": "RdBu_r"}
     for k, d in deltas.items():
         save_diverging(out / f"{k}.png", d, RANGES[k], cmaps[k])
         layers[k] = f"{k}.png"
-        stats_out[k] = stats(d, RANGES[k])
+        stats_out[k] = stats(d, RANGES[k], None if water is None else ~water)
         grids[k] = coarse_grid(d)
     meta["stats"] = stats_out
     meta["ranges"] = RANGES
@@ -444,9 +482,13 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
         fl = change_flags(deltas["delta_ndvi"], deltas["delta_nbr"], deltas["delta_vv_db"])
         save_flags(out / "flags.png", fl)
         layers["flags"] = "flags.png"
+        land_n = max(1, int((~water).sum()) if water is not None else fl.size)
         meta["flags"] = [{"key": key, "label": lab, "color": colr,
-                          "frac": rnd(((fl & bit) > 0).mean(), 5)}
+                          "frac": rnd(((fl & bit) > 0).sum() / land_n, 5)}
                          for bit, key, lab, colr in FLAG_DEFS]
+        meta["flag_any_frac"] = rnd((fl > 0).sum() / land_n, 5)
+        meta["flag_rule"] = {"robust_z": 3.5, "min_change": FLAG_MIN, "min_patch_px": MIN_PATCH_PX,
+                             "min_patch_ha": rnd(MIN_PATCH_PX * (res * 111320) ** 2 / 1e4, 2)}
         labels, cents = kmeans_classes(
             [f2r["ndvi"], f2r["nbr"], f2r["ndbi"], f1r["vv_db"], f1r["ratio_db"]],
             int(scfg["kmeans_clusters"]))
@@ -496,7 +538,8 @@ def summary_row(m: dict) -> dict:
 
 def write_index(out_root: Path, metas: list[dict], base: dict, rec: dict, scfg: dict) -> None:
     keep = ("id", "label", "source", "status", "center", "half_size_deg", "bounds", "layers",
-            "baseline", "recent", "generated", "min_valid_frac", "flags", "note",
+            "baseline", "recent", "generated", "min_valid_frac", "flags", "flag_any_frac",
+            "water_frac", "note",
             "hotspot_place", "requested_by")
     entries = []
     for m in metas:

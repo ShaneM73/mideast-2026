@@ -96,7 +96,7 @@ function renderOverview(root) {
   const src = live.meta.vessels?.sources || {};
   const conflict = (n.by_category?.violence || 0) + (n.by_category?.coercion || 0);
   const aois = changeLab.aois;
-  const flagged = aois.filter(a => (a.flags || []).reduce((t, f) => t + (f.frac || 0), 0) > 0.02);
+  const flagged = aois.filter(a => (a.flag_any_frac ?? (a.flags || []).reduce((t, f) => t + (f.frac || 0), 0)) > 0.01);
   root.innerHTML = `
     <div class="panel-section"><div class="panel-title"><h2>Overview</h2><span class="muted small">snapshot ${ago(n.generated)}</span></div>
       <div class="kpis">
@@ -107,7 +107,7 @@ function renderOverview(root) {
         <div class="kpi" data-go="hotspots"><div class="label">News events (${n.hours_back || 24} h)</div><div class="value">${fmt.int(n.total_events)}</div>
           <div class="sub">${fmt.pct(n.total_events ? conflict / n.total_events : null)} violence/coercion</div></div>
         <div class="kpi" data-go="change"><div class="label">Watch areas</div><div class="value">${fmt.int(aois.length)}</div>
-          <div class="sub">${flagged.length} with &gt;2% flagged as strong change</div></div>
+          <div class="sub">${flagged.length} with &gt;1% of land flagged as strong change</div></div>
         <div class="kpi wide" data-go="hormuz"><div class="row between"><div class="label">Strait of Hormuz</div>${verdictPill()}</div>
           <div class="sub" style="margin-top:4px">${esc(live.hormuz?.status?.verdict?.long || "Status unavailable.")}</div></div>
       </div>${refreshBox()}
@@ -211,7 +211,8 @@ function renderAbout(root) {
       <li>Sentinel-2: clouds, shadow, cirrus and snow masked per pixel (SCL); the processing-baseline 04.00 offset is removed. Indices: NDVI, NBR, NDBI.</li>
       <li>Sentinel-1: median γ⁰ VV/VH in dB. ΔVV = recent − baseline.</li>
       <li>Both windows are warped onto one grid; areas with too little valid overlap are flagged rather than reported.</li>
-      <li>Strong-change flags: robust z-score &gt; 3 against the area's own distribution, plus a minimum magnitude. K-means (k = 5) classes are unsupervised and have no fixed meaning.</li>
+      <li>Water (Sentinel-2 scene classification) is excluded from all change layers and statistics.</li>
+      <li>Strong-change flags need all three: a robust z-score &gt; 3.5 against the area's own distribution, an absolute change (ΔNDVI or ΔNBR ≤ −0.20, |ΔVV| ≥ 5 dB), and a patch of at least ~0.5 ha. K-means (k = 5) classes are unsupervised and have no fixed meaning.</li>
       <li>Live imagery in the Change Lab is not cloud-masked; use it for a quick look, and request a pipeline run for statistics.</li></ul></div>
     <div class="panel-section"><h3>Limitations</h3><div class="callout">Coverage is incomplete and delayed: transponders can be switched off, news geocoding is automatic, and satellite
       revisits are irregular. Nothing here confirms a specific event. Check anything important against independent reporting.</div>

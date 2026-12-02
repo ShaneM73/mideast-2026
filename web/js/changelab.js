@@ -158,7 +158,7 @@ export class ChangeLab {
     if (this.overlay === "flags") {
       return `<div class="sec"><h4>Strong-change flags</h4>${(this.index?.flag_defs || []).map(f =>
         `<div class="row"><i class="swatch" style="background:${f.color}"></i>${esc(f.label)}</div>`).join("")}
-        <div class="muted small" style="margin-top:4px">Robust z &gt; 3 vs. the area's own distribution</div></div>`;
+        <div class="muted small" style="margin-top:4px">Extreme for this area, large in absolute terms, ≥ 0.5 ha patches</div></div>`;
     }
     if (this.overlay === "classes" && this.meta?.classes) {
       return `<div class="sec"><h4>K-means classes (unsupervised)</h4>${this.meta.classes.map(c =>
@@ -335,7 +335,7 @@ export class ChangeLab {
     const a = this.selected;
     const list = this.aois.map(x => {
       const s = x.summary || {};
-      const flagFrac = (x.flags || []).reduce((t, f) => t + (f.frac || 0), 0);
+      const flagFrac = x.flag_any_frac ?? (x.flags || []).reduce((t, f) => t + (f.frac || 0), 0);
       return `<div class="item ${a?.id === x.id ? "selected" : ""}" data-aoi="${esc(x.id)}">
         <div class="t"><span>${esc(x.label)}</span>${statusBadge(x.status)}</div>
         <div class="m">${esc(x.source)} · ΔNDVI ${fmt.signed(s.delta_ndvi?.mean, 3)} · ΔVV ${fmt.signed(s.delta_vv_db?.mean, 2)} dB${x.flags ? ` · flagged ${fmt.pct(flagFrac, 1)}` : ""}</div></div>`;
@@ -372,7 +372,10 @@ export class ChangeLab {
       <h3 style="margin-top:14px">Change statistics</h3>
       ${statRows ? `<table class="tbl"><tr><th></th><th class="r">Mean</th><th class="r">P5</th><th class="r">P95</th><th class="r">Valid</th></tr>${statRows}</table>` : '<div class="muted small">Loading…</div>'}
       ${DELTA_META[this.overlay] && st[this.overlay]?.hist ? `<h3 style="margin-top:14px">${DELTA_META[this.overlay].label} distribution</h3><div id="cl-hist"></div>` : ""}
-      ${m?.flags ? `<h3 style="margin-top:14px">Strong-change flags</h3><table class="tbl">${m.flags.map(f => `<tr><td><i class="swatch" style="background:${f.color}"></i> ${esc(f.label)}</td><td class="r">${fmt.pct(f.frac, 2)}</td></tr>`).join("")}</table>` : ""}
+      ${m?.flags ? `<h3 style="margin-top:14px">Strong-change flags</h3><table class="tbl">${m.flags.map(f => `<tr><td><i class="swatch" style="background:${f.color}"></i> ${esc(f.label)}</td><td class="r">${fmt.pct(f.frac, 2)}</td></tr>`).join("")}
+        ${m.flag_any_frac != null ? `<tr><td><b>Any flag</b></td><td class="r"><b>${fmt.pct(m.flag_any_frac, 2)}</b></td></tr>` : ""}</table>
+        ${m.flag_rule ? `<div class="muted small" style="margin-top:4px">Flagged = robust z &gt; ${m.flag_rule.robust_z} <i>and</i> ΔNDVI/ΔNBR ≤ ${m.flag_rule.min_change.ndvi} or |ΔVV| ≥ ${m.flag_rule.min_change.vv} dB, in patches ≥ ${m.flag_rule.min_patch_ha} ha. Shares are of land pixels.</div>` : ""}` : ""}
+      ${m?.water_frac ? `<div class="muted small" style="margin-top:8px">Water (${fmt.pct(m.water_frac)} of the area, from the Sentinel-2 scene classification) is excluded from all change layers and statistics.</div>` : ""}
       ${m?.levels ? `<div class="muted small" style="margin-top:8px">Mean NDVI ${fmt.num(m.levels.ndvi.baseline, 3)} → ${fmt.num(m.levels.ndvi.recent, 3)} · NDBI ${fmt.num(m.levels.ndbi.baseline, 3)} → ${fmt.num(m.levels.ndbi.recent, 3)}</div>` : ""}
       <h3 style="margin-top:14px">Provenance</h3>
       <div class="muted small">Grid ${m?.params?.resolution_deg ?? "—"}° · cloud &lt; ${m?.params?.cloud_cover_max ?? "—"}% · SCL cloud/shadow mask · fingerprint <span class="mono">${esc(m?.fingerprint || "")}</span> · ${esc(m?.version || "")}</div>
