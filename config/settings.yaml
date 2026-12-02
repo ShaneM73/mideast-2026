@@ -1,0 +1,61 @@
+# Mideast INT 2026 — shared configuration for the data pipeline and the web app.
+# Coordinates are lon/lat (EPSG:4326).
+
+region:
+  # Coverage box for live feeds and news: [west, south, east, north]
+  bbox: [22.0, 5.0, 75.0, 42.0]
+
+# Fixed watch areas, analysed by the satellite pipeline on every run.
+aois:
+  - id: tehran_west
+    label: Tehran West
+    center: [51.209, 35.689]
+    half_size_deg: 0.12
+  - id: isfahan_nuclear_corridor
+    label: Isfahan Nuclear Corridor
+    center: [51.667, 32.654]
+    half_size_deg: 0.10
+  - id: kermanshah_west
+    label: Kermanshah West
+    center: [47.061, 34.314]
+    half_size_deg: 0.12
+  - id: tabriz_northwest
+    label: Tabriz Northwest
+    center: [46.291, 38.080]
+    half_size_deg: 0.12
+  - id: strait_of_hormuz
+    label: Strait of Hormuz (Bandar Abbas)
+    center: [56.28, 27.15]
+    half_size_deg: 0.12
+
+# Satellite change detection.
+sentinel:
+  stac: https://planetarycomputer.microsoft.com/api/stac/v1
+  collections:
+    sentinel2: sentinel-2-l2a
+    sentinel1: sentinel-1-rtc
+  # Comparison windows. "auto" = recent window is the last `recent_days` days,
+  # baseline is the same calendar window one year earlier (controls for season).
+  mode: auto
+  recent_days: 45
+  baseline: {start: "2025-03-01", end: "2025-04-01"}   # used when mode: fixed
+  recent:   {start: "2026-03-01", end: "2026-04-04"}   # used when mode: fixed
+  cloud_cover_max: 20
+  max_items_per_window: 8
+  # Output grid in degrees (0.0001 ≈ 10 m; 0.0002 ≈ 20 m keeps CI runs fast).
+  resolution_deg: 0.0002
+  kmeans_clusters: 5
+  # Number of top news hotspots to analyse in addition to the fixed AOIs.
+  hotspot_aois: 4
+  hotspot_half_size_deg: 0.12
+
+# GDELT event density.
+news:
+  hours_back: 24
+  dbscan_eps_deg: 0.20
+  dbscan_min_samples: 3
+  top_k: 12
+  history_days: 14
+
+# Strait of Hormuz watch box used for vessel counts: [west, south, east, north]
+hormuz_box: [55.6, 25.6, 57.4, 27.2]

@@ -1,0 +1,7 @@
+requests>=2.31
+pyyaml>=6.0
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+scikit-learn>=1.4
+websocket-client>=1.7

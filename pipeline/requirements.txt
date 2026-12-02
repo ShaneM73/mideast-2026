@@ -1,0 +1,6 @@
+-r requirements-live.txt
+rasterio>=1.3
+pystac-client>=0.7
+planetary-computer>=1.0
+shapely>=2.0
+matplotlib>=3.8
