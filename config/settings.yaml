@@ -27,6 +27,10 @@ aois:
     label: Strait of Hormuz (Bandar Abbas)
     center: [56.28, 27.15]
     half_size_deg: 0.12
+  - id: gaza_strip
+    label: Gaza Strip
+    center: [34.39, 31.41]
+    half_size_deg: 0.20      # cropland inside the strip is flagged (cropland_mask_off below)
 
 # Satellite change detection.
 sentinel:
@@ -48,6 +52,17 @@ sentinel:
   # Number of top news hotspots to analyse in addition to the fixed AOIs.
   hotspot_aois: 4
   hotspot_half_size_deg: 0.12
+  # Change flags skip ESA WorldCover cropland so crop rotation (sown one year, fallow the
+  # next) isn't flagged. Per area: set `mask_cropland: false` on a watch area to flag its
+  # cropland everywhere. Per zone: inside a `cropland_mask_off` polygon, cropland is flagged
+  # for any area (watch area, news hotspot or request) while the mask still applies outside.
+  cropland_mask_off:
+    - name: Gaza Strip
+      # Approximate outline ([lon, lat]), drawn on Sentinel-2 imagery and kept ~0.5-1 km inside
+      # the eastern boundary so irrigated fields next to it stay masked.
+      polygon: [[34.490, 31.598], [34.552, 31.589], [34.528, 31.530], [34.484, 31.470],
+                [34.436, 31.430], [34.385, 31.375], [34.354, 31.340], [34.290, 31.265],
+                [34.263, 31.224], [34.218, 31.240], [34.205, 31.322]]
 
 # GDELT event density.
 news:
