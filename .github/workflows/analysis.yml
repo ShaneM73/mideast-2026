@@ -36,8 +36,8 @@ jobs:
     outputs:
       aoi_id: ${{ steps.req.outputs.aoi_id }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -72,7 +72,7 @@ jobs:
           else
             python pipeline/sentinel_change.py
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: analyses
           path: datastore/analyses
@@ -88,18 +88,18 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Restore the latest data store (live feeds may have moved on)
         run: scripts/fetch_data_branch.sh datastore
       - run: rm -rf datastore/analyses
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: analyses
           path: datastore/analyses
       - name: Persist data and build site
         run: scripts/publish.sh datastore "satellite analysis"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -117,7 +117,7 @@ jobs:
       page_url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   answer:
     needs: [analyse, deploy]

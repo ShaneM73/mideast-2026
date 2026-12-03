@@ -26,5 +26,5 @@ cp -r "$ROOT/web/." "$ROOT/_site/"
 rm -rf "$ROOT/_site/data"
 mkdir -p "$ROOT/_site/data"
 cp -r "$STORE/." "$ROOT/_site/data/"
-touch "$ROOT/_site/.nojekyll"
+# (no .nojekyll needed: Pages deployed from an Actions artifact skips Jekyll)
 du -sh "$ROOT/_site"
