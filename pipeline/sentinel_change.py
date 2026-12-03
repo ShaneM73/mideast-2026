@@ -42,7 +42,7 @@ from common import DATA_DIR, get_logger, load_settings, read_json, rnd, utc_now_
 log = get_logger("sentinel")
 warnings.filterwarnings("ignore", category=RuntimeWarning)   # all-NaN medians are expected
 
-VERSION = "int2026.2"
+VERSION = "int2026.3"
 # SCL classes masked out: 0 no data, 1 saturated, 3 cloud shadow, 8/9 cloud, 10 cirrus, 11 snow
 SCL_MASK = (0, 1, 3, 8, 9, 10, 11)
 # Fixed display ranges (symmetric) for change layers.
@@ -340,7 +340,29 @@ FLAG_DEFS = [  # bit, key, label, colour
 
 
 MIN_PATCH_PX = 12       # ≈0.5 ha at 20 m pixels; smaller blobs are treated as noise
-FLAG_MIN = {"ndvi": -0.20, "nbr": -0.20, "vv": 5.0}
+FLAG_MIN = {"ndvi": -0.35, "nbr": -0.35, "vv": 6.0}
+CROPLAND_CLASS = 40     # ESA WorldCover "Cropland": year-to-year crop rotation, not flagged
+
+
+def cropland_mask(catalog, bbox, grid: dict) -> tuple[np.ndarray | None, str | None]:
+    """ESA WorldCover cropland (newest edition) on the analysis grid. Fields that were sown one
+    year and left fallow the next show large NDVI/NBR drops that are not events, so flags skip
+    them. Returns (None, None) if WorldCover can't be read; flags are then left unmasked."""
+    try:
+        items = list(catalog.search(collections=["esa-worldcover"], bbox=bbox).items())
+        if not items:
+            return None, None
+        when = lambda it: it.properties.get("datetime") or it.properties.get("start_datetime") or ""
+        year = max(when(it) for it in items)[:4]
+        out = np.zeros(grid["shape"], dtype=np.uint8)
+        for it in items:
+            if when(it).startswith(year):
+                a = np.nan_to_num(_read_band(it.assets["map"].href, grid, nearest=True)).astype(np.uint8)
+                out = np.where(out == 0, a, out)
+        return out == CROPLAND_CLASS, year
+    except Exception as e:  # noqa: BLE001
+        log.warning("WorldCover unavailable for %s: %s", bbox, e)
+        return None, None
 
 
 def _keep_patches(m: np.ndarray, min_px: int) -> np.ndarray:
@@ -480,6 +502,11 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
 
     if len(deltas) == 3:
         fl = change_flags(deltas["delta_ndvi"], deltas["delta_nbr"], deltas["delta_vv_db"])
+        crop, wc_year = cropland_mask(catalog, bbox, grid)
+        if crop is not None:
+            land = ~water if water is not None else np.ones(fl.shape, bool)
+            meta["cropland_frac"] = rnd(crop[land].sum() / max(1, land.sum()), 4)
+            fl[crop] = 0
         save_flags(out / "flags.png", fl)
         layers["flags"] = "flags.png"
         land_n = max(1, int((~water).sum()) if water is not None else fl.size)
@@ -488,7 +515,9 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
                          for bit, key, lab, colr in FLAG_DEFS]
         meta["flag_any_frac"] = rnd((fl > 0).sum() / land_n, 5)
         meta["flag_rule"] = {"robust_z": 3.5, "min_change": FLAG_MIN, "min_patch_px": MIN_PATCH_PX,
-                             "min_patch_ha": rnd(MIN_PATCH_PX * (res * 111320) ** 2 / 1e4, 2)}
+                             "min_patch_ha": rnd(MIN_PATCH_PX * (res * 111320) ** 2 / 1e4, 2),
+                             "cropland_excluded": crop is not None,
+                             "cropland_source": f"ESA WorldCover {wc_year}" if crop is not None else None}
         labels, cents = kmeans_classes(
             [f2r["ndvi"], f2r["nbr"], f2r["ndbi"], f1r["vv_db"], f1r["ratio_db"]],
             int(scfg["kmeans_clusters"]))
@@ -539,7 +568,7 @@ def summary_row(m: dict) -> dict:
 def write_index(out_root: Path, metas: list[dict], base: dict, rec: dict, scfg: dict) -> None:
     keep = ("id", "label", "source", "status", "center", "half_size_deg", "bounds", "layers",
             "baseline", "recent", "generated", "min_valid_frac", "flags", "flag_any_frac",
-            "water_frac", "note",
+            "water_frac", "cropland_frac", "note",
             "hotspot_place", "requested_by")
     entries = []
     for m in metas:
