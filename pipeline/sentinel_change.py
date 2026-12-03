@@ -62,6 +62,7 @@ class AOI:
     baseline: dict | None = None     # per-AOI override (requests)
     recent: dict | None = None
     extra: dict = field(default_factory=dict)
+    mask_cropland: bool = True       # per-area switch: skip WorldCover cropland when flagging
 
     @property
     def bbox(self) -> list[float]:
@@ -344,6 +345,31 @@ FLAG_MIN = {"ndvi": -0.35, "nbr": -0.35, "vv": 6.0}
 CROPLAND_CLASS = 40     # ESA WorldCover "Cropland": year-to-year crop rotation, not flagged
 
 
+def zone_mask(grid: dict, zones: list[dict]) -> tuple[np.ndarray, list[str]]:
+    """Pixels inside any `cropland_mask_off` polygon ([lon, lat] vertices) on the analysis grid,
+    plus the names of the zones that touch it. Inside these, cropland is flagged like any land."""
+    from matplotlib.path import Path as MplPath
+    h, w = grid["shape"]
+    res = grid["res"]
+    lon = grid["west"] + (np.arange(w) + 0.5) * res
+    lat = grid["north"] - (np.arange(h) + 0.5) * res
+    out = np.zeros((h, w), dtype=bool)
+    names = []
+    for z in zones:
+        poly = np.asarray(z.get("polygon") or [], dtype=float)
+        if len(poly) < 3:
+            continue
+        if (poly[:, 0].max() < lon[0] or poly[:, 0].min() > lon[-1]
+                or poly[:, 1].max() < lat[-1] or poly[:, 1].min() > lat[0]):
+            continue
+        xx, yy = np.meshgrid(lon, lat)
+        inside = MplPath(poly).contains_points(np.c_[xx.ravel(), yy.ravel()]).reshape(h, w)
+        if inside.any():
+            out |= inside
+            names.append(z.get("name", "zone"))
+    return out, names
+
+
 def cropland_mask(catalog, bbox, grid: dict) -> tuple[np.ndarray | None, str | None]:
     """ESA WorldCover cropland (newest edition) on the analysis grid. Fields that were sown one
     year and left fallow the next show large NDVI/NBR drops that are not events, so flags skip
@@ -429,7 +455,7 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
     meta["scenes"] = {"s2_baseline": item_info(s2b), "s2_recent": item_info(s2r),
                       "s1_baseline": item_info(s1b), "s1_recent": item_info(s1r)}
     meta["fingerprint"] = hashlib.sha1(
-        repr((bbox, res, cloud, [i.id for i in s2b + s2r + s1b + s1r])).encode()).hexdigest()[:12]
+        repr((bbox, res, cloud, aoi.mask_cropland, scfg.get("cropland_mask_off"), [i.id for i in s2b + s2r + s1b + s1r])).encode()).hexdigest()[:12]
 
     prev = read_json(out / "meta.json")
     if prev and prev.get("fingerprint") == meta["fingerprint"] and prev.get("version") == VERSION:
@@ -502,8 +528,12 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
 
     if len(deltas) == 3:
         fl = change_flags(deltas["delta_ndvi"], deltas["delta_nbr"], deltas["delta_vv_db"])
-        crop, wc_year = cropland_mask(catalog, bbox, grid)
+        crop, wc_year = cropland_mask(catalog, bbox, grid) if aoi.mask_cropland else (None, None)
         if crop is not None:
+            off, off_names = zone_mask(grid, scfg.get("cropland_mask_off") or [])
+            if off_names:
+                crop &= ~off
+                meta["cropland_mask_off_zones"] = off_names
             land = ~water if water is not None else np.ones(fl.shape, bool)
             meta["cropland_frac"] = rnd(crop[land].sum() / max(1, land.sum()), 4)
             fl[crop] = 0
@@ -517,6 +547,7 @@ def analyse(catalog, aoi: AOI, base: dict, rec: dict, scfg: dict, out_root: Path
         meta["flag_rule"] = {"robust_z": 3.5, "min_change": FLAG_MIN, "min_patch_px": MIN_PATCH_PX,
                              "min_patch_ha": rnd(MIN_PATCH_PX * (res * 111320) ** 2 / 1e4, 2),
                              "cropland_excluded": crop is not None,
+                             "cropland_mask_setting": "on" if aoi.mask_cropland else "off",
                              "cropland_source": f"ESA WorldCover {wc_year}" if crop is not None else None}
         labels, cents = kmeans_classes(
             [f2r["ndvi"], f2r["nbr"], f2r["ndbi"], f1r["vv_db"], f1r["ratio_db"]],
@@ -568,7 +599,7 @@ def summary_row(m: dict) -> dict:
 def write_index(out_root: Path, metas: list[dict], base: dict, rec: dict, scfg: dict) -> None:
     keep = ("id", "label", "source", "status", "center", "half_size_deg", "bounds", "layers",
             "baseline", "recent", "generated", "min_valid_frac", "flags", "flag_any_frac",
-            "water_frac", "cropland_frac", "note",
+            "water_frac", "cropland_frac", "cropland_mask_off_zones", "note",
             "hotspot_place", "requested_by")
     entries = []
     for m in metas:
@@ -630,7 +661,8 @@ def main() -> None:
         write_index(out_root, list(existing.values()), base, rec, scfg)
         return
 
-    aois = [AOI(a["id"], a.get("label", a["id"]), tuple(a["center"]), float(a["half_size_deg"]))
+    aois = [AOI(a["id"], a.get("label", a["id"]), tuple(a["center"]), float(a["half_size_deg"]),
+                mask_cropland=bool(a.get("mask_cropland", True)))
             for a in cfg["aois"]]
     if not args.no_hotspots and int(scfg.get("hotspot_aois", 0)) > 0:
         news = read_json(DATA_DIR / "live" / "news.json", {}) or {}
