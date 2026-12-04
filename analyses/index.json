@@ -1,0 +1,1049 @@
+{
+  "generated": "2026-12-04T01:25:58Z",
+  "version": "int2026.3",
+  "mode": "auto",
+  "baseline": {
+    "start": "2025-10-20",
+    "end": "2025-12-04"
+  },
+  "recent": {
+    "start": "2026-10-20",
+    "end": "2026-12-04"
+  },
+  "ranges": {
+    "delta_ndvi": 0.3,
+    "delta_nbr": 0.3,
+    "delta_vv_db": 6.0
+  },
+  "flag_defs": [
+    {
+      "key": "ndvi_loss",
+      "label": "Strong vegetation loss (ΔNDVI)",
+      "color": "#d7301f"
+    },
+    {
+      "key": "nbr_drop",
+      "label": "Strong burn-index drop (ΔNBR)",
+      "color": "#fd8d3c"
+    },
+    {
+      "key": "sar_rise",
+      "label": "Radar backscatter rise (ΔVV)",
+      "color": "#2171b5"
+    },
+    {
+      "key": "sar_fall",
+      "label": "Radar backscatter fall (ΔVV)",
+      "color": "#6a51a3"
+    }
+  ],
+  "aois": [
+    {
+      "id": "tehran_west",
+      "label": "Tehran West",
+      "source": "fixed",
+      "status": "ok",
+      "center": [
+        51.209,
+        35.689
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          35.569,
+          51.0888
+        ],
+        [
+          35.809000000000005,
+          51.329
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:16:33Z",
+      "min_valid_frac": 1.0,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.00102
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.00108
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00122
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.00064
+        }
+      ],
+      "flag_any_frac": 0.00313,
+      "water_frac": 0.0022,
+      "cropland_frac": 0.134,
+      "note": "",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.01,
+          "p05": -0.0464,
+          "p95": 0.1159,
+          "valid_frac": 1.0
+        },
+        "delta_nbr": {
+          "mean": 0.0033,
+          "p05": -0.0753,
+          "p95": 0.1033,
+          "valid_frac": 1.0
+        },
+        "delta_vv_db": {
+          "mean": -0.2834,
+          "p05": -2.6488,
+          "p95": 2.31,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 6
+      }
+    },
+    {
+      "id": "isfahan_nuclear_corridor",
+      "label": "Isfahan Nuclear Corridor",
+      "source": "fixed",
+      "status": "ok",
+      "center": [
+        51.667,
+        32.654
+      ],
+      "half_size_deg": 0.1,
+      "bounds": [
+        [
+          32.554,
+          51.567
+        ],
+        [
+          32.754000000000005,
+          51.767
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-20",
+        "end": "2025-12-04"
+      },
+      "recent": {
+        "start": "2026-10-20",
+        "end": "2026-12-04"
+      },
+      "generated": "2026-12-04T01:17:15Z",
+      "min_valid_frac": 1.0,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 8e-05
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.00011
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00035
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.00034
+        }
+      ],
+      "flag_any_frac": 0.0008,
+      "water_frac": 0.0,
+      "cropland_frac": 0.1483,
+      "note": "",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0117,
+          "p05": -0.0297,
+          "p95": 0.0927,
+          "valid_frac": 1.0
+        },
+        "delta_nbr": {
+          "mean": 0.015,
+          "p05": -0.056,
+          "p95": 0.0964,
+          "valid_frac": 1.0
+        },
+        "delta_vv_db": {
+          "mean": -0.2552,
+          "p05": -2.204,
+          "p95": 1.795,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "kermanshah_west",
+      "label": "Kermanshah West",
+      "source": "fixed",
+      "status": "ok",
+      "center": [
+        47.061,
+        34.314
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          34.194,
+          46.941
+        ],
+        [
+          34.434000000000005,
+          47.181000000000004
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:20:01Z",
+      "min_valid_frac": 0.827,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.0005
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.00051
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00021
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 3e-05
+        }
+      ],
+      "flag_any_frac": 0.00079,
+      "water_frac": 0.0,
+      "cropland_frac": 0.4163,
+      "note": "",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0316,
+          "p05": -0.0223,
+          "p95": 0.108,
+          "valid_frac": 0.8268
+        },
+        "delta_nbr": {
+          "mean": 0.0148,
+          "p05": -0.1171,
+          "p95": 0.1367,
+          "valid_frac": 0.8268
+        },
+        "delta_vv_db": {
+          "mean": 0.7639,
+          "p05": -2.1084,
+          "p95": 4.9281,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "tabriz_northwest",
+      "label": "Tabriz Northwest",
+      "source": "fixed",
+      "status": "ok",
+      "center": [
+        46.291,
+        38.08
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          37.96,
+          46.171
+        ],
+        [
+          38.2,
+          46.411
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-20",
+        "end": "2025-12-04"
+      },
+      "recent": {
+        "start": "2026-10-20",
+        "end": "2026-12-04"
+      },
+      "generated": "2026-12-04T01:19:15Z",
+      "min_valid_frac": 1.0,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 5e-05
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 9e-05
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00271
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.00089
+        }
+      ],
+      "flag_any_frac": 0.00369,
+      "water_frac": 0.0006,
+      "cropland_frac": 0.1086,
+      "note": "",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0441,
+          "p05": -0.0092,
+          "p95": 0.1244,
+          "valid_frac": 1.0
+        },
+        "delta_nbr": {
+          "mean": 0.0244,
+          "p05": -0.0435,
+          "p95": 0.1182,
+          "valid_frac": 1.0
+        },
+        "delta_vv_db": {
+          "mean": 0.3483,
+          "p05": -2.571,
+          "p95": 3.2013,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 7,
+        "s1_baseline": 8,
+        "s1_recent": 7
+      }
+    },
+    {
+      "id": "strait_of_hormuz",
+      "label": "Strait of Hormuz (Bandar Abbas)",
+      "source": "fixed",
+      "status": "ok",
+      "center": [
+        56.28,
+        27.15
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          27.03,
+          56.159800000000004
+        ],
+        [
+          27.27,
+          56.400000000000006
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:23:10Z",
+      "min_valid_frac": 0.978,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.0
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.00031
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00122
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.00169
+        }
+      ],
+      "flag_any_frac": 0.00312,
+      "water_frac": 0.5649,
+      "cropland_frac": 0.0014,
+      "note": "",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0134,
+          "p05": -0.0266,
+          "p95": 0.0806,
+          "valid_frac": 0.978
+        },
+        "delta_nbr": {
+          "mean": 0.0067,
+          "p05": -0.0377,
+          "p95": 0.0948,
+          "valid_frac": 0.978
+        },
+        "delta_vv_db": {
+          "mean": 0.2179,
+          "p05": -2.853,
+          "p95": 3.1709,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "gaza_strip",
+      "label": "Gaza Strip",
+      "source": "fixed",
+      "status": "ok",
+      "center": [
+        34.39,
+        31.41
+      ],
+      "half_size_deg": 0.2,
+      "bounds": [
+        [
+          31.21,
+          34.1898
+        ],
+        [
+          31.61,
+          34.589999999999996
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2022-10-20",
+        "end": "2022-12-04"
+      },
+      "recent": {
+        "start": "2026-10-20",
+        "end": "2026-12-04"
+      },
+      "generated": "2026-12-04T01:21:22Z",
+      "min_valid_frac": 1.0,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.02257
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.01824
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00221
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.00229
+        }
+      ],
+      "flag_any_frac": 0.02912,
+      "water_frac": 0.3301,
+      "cropland_frac": 0.4211,
+      "cropland_mask_off_zones": [
+        "Gaza Strip"
+      ],
+      "note": "Pre-war baseline (same dates in 2022)",
+      "summary": {
+        "delta_ndvi": {
+          "mean": -0.0267,
+          "p05": -0.3031,
+          "p95": 0.1319,
+          "valid_frac": 1.0
+        },
+        "delta_nbr": {
+          "mean": -0.018,
+          "p05": -0.2732,
+          "p95": 0.1639,
+          "valid_frac": 1.0
+        },
+        "delta_vv_db": {
+          "mean": 0.0754,
+          "p05": -3.8378,
+          "p95": 3.9832,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 7,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "hs_p031.64_p034.79",
+      "label": "Gaza (news hotspot)",
+      "source": "hotspot",
+      "status": "ok",
+      "center": [
+        34.7908,
+        31.6398
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          31.5198,
+          34.6708
+        ],
+        [
+          31.7598,
+          34.9108
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:29:05Z",
+      "min_valid_frac": 0.94,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.00033
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.00052
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00013
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 6e-05
+        }
+      ],
+      "flag_any_frac": 0.00086,
+      "water_frac": 0.0021,
+      "cropland_frac": 0.546,
+      "note": "2673 GDELT events in 24 h",
+      "hotspot_place": "Gaza",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0546,
+          "p05": -0.0526,
+          "p95": 0.2053,
+          "valid_frac": 0.9398
+        },
+        "delta_nbr": {
+          "mean": 0.0252,
+          "p05": -0.0918,
+          "p95": 0.156,
+          "valid_frac": 0.9398
+        },
+        "delta_vv_db": {
+          "mean": -0.0244,
+          "p05": -2.6065,
+          "p95": 3.1,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "hs_p035.75_p051.51",
+      "label": "Tehran (news hotspot)",
+      "source": "hotspot",
+      "status": "ok",
+      "center": [
+        51.5145,
+        35.7499
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          35.6298,
+          51.394400000000005
+        ],
+        [
+          35.870000000000005,
+          51.634600000000006
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:30:47Z",
+      "min_valid_frac": 0.986,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 1e-05
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 2e-05
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00011
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.0079
+        }
+      ],
+      "flag_any_frac": 0.00803,
+      "water_frac": 0.0,
+      "cropland_frac": 0.0012,
+      "note": "622 GDELT events in 24 h",
+      "hotspot_place": "Tehran",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0097,
+          "p05": -0.0304,
+          "p95": 0.0715,
+          "valid_frac": 0.986
+        },
+        "delta_nbr": {
+          "mean": 0.0176,
+          "p05": -0.0498,
+          "p95": 0.098,
+          "valid_frac": 0.986
+        },
+        "delta_vv_db": {
+          "mean": -0.6798,
+          "p05": -3.2781,
+          "p95": 1.6706,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 7,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "hs_p033.69_p073.16",
+      "label": "Islamabad (news hotspot)",
+      "source": "hotspot",
+      "status": "ok",
+      "center": [
+        73.1578,
+        33.6921
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          33.572,
+          73.0378
+        ],
+        [
+          33.812200000000004,
+          73.2778
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:32:32Z",
+      "min_valid_frac": 1.0,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.00099
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 0.00076
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 0.00057
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.00205
+        }
+      ],
+      "flag_any_frac": 0.00373,
+      "water_frac": 0.0088,
+      "cropland_frac": 0.1836,
+      "note": "648 GDELT events in 24 h",
+      "hotspot_place": "Islamabad",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.0264,
+          "p05": -0.0746,
+          "p95": 0.1186,
+          "valid_frac": 1.0
+        },
+        "delta_nbr": {
+          "mean": 0.0051,
+          "p05": -0.0857,
+          "p95": 0.0913,
+          "valid_frac": 1.0
+        },
+        "delta_vv_db": {
+          "mean": -0.0453,
+          "p05": -2.8449,
+          "p95": 2.6485,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 8,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    },
+    {
+      "id": "hs_p033.86_p035.55",
+      "label": "Beirut (news hotspot)",
+      "source": "hotspot",
+      "status": "ok",
+      "center": [
+        35.548,
+        33.8618
+      ],
+      "half_size_deg": 0.12,
+      "bounds": [
+        [
+          33.7416,
+          35.427800000000005
+        ],
+        [
+          33.9818,
+          35.668000000000006
+        ]
+      ],
+      "layers": {
+        "s2_baseline_tc": "s2_baseline_tc.png",
+        "s2_recent_tc": "s2_recent_tc.png",
+        "s2_baseline": "s2_baseline.png",
+        "s2_recent": "s2_recent.png",
+        "s1_baseline": "s1_baseline.png",
+        "s1_recent": "s1_recent.png",
+        "delta_ndvi": "delta_ndvi.png",
+        "delta_nbr": "delta_nbr.png",
+        "delta_vv_db": "delta_vv_db.png",
+        "flags": "flags.png",
+        "classes": "classes.png"
+      },
+      "baseline": {
+        "start": "2025-10-19",
+        "end": "2025-12-03"
+      },
+      "recent": {
+        "start": "2026-10-19",
+        "end": "2026-12-03"
+      },
+      "generated": "2026-12-03T15:34:14Z",
+      "min_valid_frac": 1.0,
+      "flags": [
+        {
+          "key": "ndvi_loss",
+          "label": "Strong vegetation loss (ΔNDVI)",
+          "color": "#d7301f",
+          "frac": 0.00011
+        },
+        {
+          "key": "nbr_drop",
+          "label": "Strong burn-index drop (ΔNBR)",
+          "color": "#fd8d3c",
+          "frac": 5e-05
+        },
+        {
+          "key": "sar_rise",
+          "label": "Radar backscatter rise (ΔVV)",
+          "color": "#2171b5",
+          "frac": 8e-05
+        },
+        {
+          "key": "sar_fall",
+          "label": "Radar backscatter fall (ΔVV)",
+          "color": "#6a51a3",
+          "frac": 0.0002
+        }
+      ],
+      "flag_any_frac": 0.00039,
+      "water_frac": 0.3475,
+      "cropland_frac": 0.0013,
+      "note": "296 GDELT events in 24 h",
+      "hotspot_place": "Beirut",
+      "summary": {
+        "delta_ndvi": {
+          "mean": 0.1034,
+          "p05": -0.0084,
+          "p95": 0.257,
+          "valid_frac": 1.0
+        },
+        "delta_nbr": {
+          "mean": 0.0904,
+          "p05": -0.0233,
+          "p95": 0.2455,
+          "valid_frac": 1.0
+        },
+        "delta_vv_db": {
+          "mean": -0.5122,
+          "p05": -2.4203,
+          "p95": 1.4274,
+          "valid_frac": 1.0
+        }
+      },
+      "scene_counts": {
+        "s2_baseline": 7,
+        "s2_recent": 8,
+        "s1_baseline": 8,
+        "s1_recent": 8
+      }
+    }
+  ]
+}

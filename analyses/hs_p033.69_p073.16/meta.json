@@ -1,0 +1,600 @@
+{
+  "id": "hs_p033.69_p073.16",
+  "label": "Islamabad (news hotspot)",
+  "source": "hotspot",
+  "note": "648 GDELT events in 24 h",
+  "center": [
+    73.1578,
+    33.6921
+  ],
+  "half_size_deg": 0.12,
+  "bbox": [
+    73.0378,
+    33.5721,
+    73.2778,
+    33.8121
+  ],
+  "baseline": {
+    "start": "2025-10-19",
+    "end": "2025-12-03"
+  },
+  "recent": {
+    "start": "2026-10-19",
+    "end": "2026-12-03"
+  },
+  "generated": "2026-12-03T15:32:32Z",
+  "version": "int2026.3",
+  "params": {
+    "resolution_deg": 0.0002,
+    "cloud_cover_max": 20.0,
+    "max_items": 8,
+    "scl_mask": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "kmeans_k": 5
+  },
+  "hotspot_place": "Islamabad",
+  "scenes": {
+    "s2_baseline": [
+      {
+        "id": "S2A_MSIL2A_20251102T055251_R048_T43SCT_20251102T082616",
+        "datetime": "2025-11-02T05:52:51",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2C_MSIL2A_20251110T055101_R048_T43SCT_20251110T092209",
+        "datetime": "2025-11-10T05:51:01",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2C_MSIL2A_20251120T055141_R048_T43SCT_20251120T093113",
+        "datetime": "2025-11-20T05:51:41",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2A_MSIL2A_20251122T055251_R048_T43SCT_20251122T083810",
+        "datetime": "2025-11-22T05:52:51",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2C_MSIL2A_20251031T055031_R048_T43SCT_20251031T092122",
+        "datetime": "2025-10-31T05:50:31",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2B_MSIL2A_20251115T055019_R048_T43SCT_20251115T075423",
+        "datetime": "2025-11-15T05:50:19",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2B_MSIL2A_20251125T055049_R048_T43SCT_20251125T064115",
+        "datetime": "2025-11-25T05:50:49",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2C_MSIL2A_20251130T055221_R048_T43SCT_20251130T091809",
+        "datetime": "2025-11-30T05:52:21",
+        "cloud": 0.0,
+        "baseline": "05.11",
+        "orbit": "descending"
+      }
+    ],
+    "s2_recent": [
+      {
+        "id": "S2B_MSIL2A_20261031T054959_R048_T43SCT_20261031T075503",
+        "datetime": "2026-10-31T05:49:59",
+        "cloud": 0.0,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2A_MSIL2A_20261028T055241_R048_T43SCT_20261028T090449",
+        "datetime": "2026-10-28T05:52:41",
+        "cloud": 0.0,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2C_MSIL2A_20261125T055151_R048_T43SCT_20261125T091304",
+        "datetime": "2026-11-25T05:51:51",
+        "cloud": 0.0,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2A_MSIL2A_20261117T055241_R048_T43SCT_20261117T092138",
+        "datetime": "2026-11-17T05:52:41",
+        "cloud": 0.0,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2B_MSIL2A_20261021T054849_R048_T43SCT_20261021T075258",
+        "datetime": "2026-10-21T05:48:49",
+        "cloud": 0.3,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2C_MSIL2A_20261026T054921_R048_T43SCT_20261026T103506",
+        "datetime": "2026-10-26T05:49:21",
+        "cloud": 0.7,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2B_MSIL2A_20261120T055139_R048_T43SCT_20261120T075309",
+        "datetime": "2026-11-20T05:51:39",
+        "cloud": 2.9,
+        "baseline": "05.13",
+        "orbit": "descending"
+      },
+      {
+        "id": "S2B_MSIL2A_20261130T055209_R048_T43SCT_20261130T075304",
+        "datetime": "2026-11-30T05:52:09",
+        "cloud": 4.2,
+        "baseline": "05.13",
+        "orbit": "descending"
+      }
+    ],
+    "s1_baseline": [
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251202T010717_20251202T010742_062129_07C66D_rtc",
+        "datetime": "2025-12-02T01:07:30",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "descending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251201T130507_20251201T130532_062122_07C622_rtc",
+        "datetime": "2025-12-01T13:05:20",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251120T010719_20251120T010744_061954_07BF99_rtc",
+        "datetime": "2025-11-20T01:07:31",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "descending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251119T130509_20251119T130534_061947_07BF4E_rtc",
+        "datetime": "2025-11-19T13:05:21",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251108T010719_20251108T010744_061779_07B8CE_rtc",
+        "datetime": "2025-11-08T01:07:31",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "descending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251107T130509_20251107T130534_061772_07B884_rtc",
+        "datetime": "2025-11-07T13:05:21",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251027T010719_20251027T010744_061604_07B1F6_rtc",
+        "datetime": "2025-10-27T01:07:32",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "descending"
+      },
+      {
+        "id": "S1A_IW_GRDH_1SDV_20251026T130509_20251026T130534_061597_07B1AA_rtc",
+        "datetime": "2025-10-26T13:05:22",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      }
+    ],
+    "s1_recent": [
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261122T010631_20261122T010656_005573_00AAC8_rtc",
+        "datetime": "2026-11-22T01:06:44",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "descending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261110T010631_20261110T010656_005398_00A4C0_rtc",
+        "datetime": "2026-11-10T01:06:44",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "descending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261121T130429_20261121T130454_005566_00AA86_rtc",
+        "datetime": "2026-11-21T13:04:41",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261109T130429_20261109T130454_005391_00A47E_rtc",
+        "datetime": "2026-11-09T13:04:42",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261028T130429_20261028T130454_005216_009E76_rtc",
+        "datetime": "2026-10-28T13:04:42",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261114T131238_20261114T131303_005464_00A6F1_rtc",
+        "datetime": "2026-11-14T13:12:50",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261102T131238_20261102T131303_005289_00A0F4_rtc",
+        "datetime": "2026-11-02T13:12:51",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      },
+      {
+        "id": "S1D_IW_GRDH_1SDV_20261021T131238_20261021T131303_005114_009AF3_rtc",
+        "datetime": "2026-10-21T13:12:51",
+        "cloud": null,
+        "baseline": null,
+        "orbit": "ascending"
+      }
+    ]
+  },
+  "fingerprint": "44ba8785e822",
+  "grid": {
+    "west": 73.0378,
+    "south": 33.572,
+    "east": 73.2778,
+    "north": 33.812200000000004,
+    "shape": [
+      1201,
+      1200
+    ],
+    "res": 0.0002,
+    "north_up": true
+  },
+  "bounds": [
+    [
+      33.572,
+      73.0378
+    ],
+    [
+      33.812200000000004,
+      73.2778
+    ]
+  ],
+  "water_frac": 0.0088,
+  "s2_valid_frac": {
+    "baseline": 0.991,
+    "recent": 0.991
+  },
+  "levels": {
+    "ndvi": {
+      "baseline": 0.4121,
+      "recent": 0.4386
+    },
+    "ndbi": {
+      "baseline": -0.2196,
+      "recent": -0.2246
+    }
+  },
+  "stats": {
+    "delta_ndvi": {
+      "valid_frac": 1.0,
+      "mean": 0.0264,
+      "median": 0.0277,
+      "std": 0.0677,
+      "p01": -0.1978,
+      "p05": -0.0746,
+      "p95": 0.1186,
+      "p99": 0.2077,
+      "hist": [
+        5379,
+        909,
+        1166,
+        1405,
+        1613,
+        1952,
+        2354,
+        2975,
+        3515,
+        4133,
+        5287,
+        6591,
+        8522,
+        10802,
+        14403,
+        19398,
+        27746,
+        40931,
+        68296,
+        138078,
+        187342,
+        190608,
+        188904,
+        158742,
+        114284,
+        75633,
+        48114,
+        30245,
+        19398,
+        12763,
+        8747,
+        6298,
+        4677,
+        3525,
+        2772,
+        2148,
+        1736,
+        1368,
+        1086,
+        4678
+      ],
+      "hist_range": [
+        -0.3,
+        0.3
+      ]
+    },
+    "delta_nbr": {
+      "valid_frac": 1.0,
+      "mean": 0.0051,
+      "median": 0.0057,
+      "std": 0.0627,
+      "p01": -0.1978,
+      "p05": -0.0857,
+      "p95": 0.0913,
+      "p99": 0.1704,
+      "hist": [
+        5522,
+        933,
+        1120,
+        1349,
+        1622,
+        1895,
+        2329,
+        2863,
+        3603,
+        4598,
+        5841,
+        7996,
+        10869,
+        15340,
+        22323,
+        33741,
+        53739,
+        92735,
+        161035,
+        206000,
+        202415,
+        181485,
+        143655,
+        96814,
+        58886,
+        36084,
+        22649,
+        14486,
+        9747,
+        6519,
+        4743,
+        3361,
+        2415,
+        1859,
+        1493,
+        1229,
+        958,
+        756,
+        629,
+        2887
+      ],
+      "hist_range": [
+        -0.3,
+        0.3
+      ]
+    },
+    "delta_vv_db": {
+      "valid_frac": 1.0,
+      "mean": -0.0453,
+      "median": -0.0015,
+      "std": 1.8772,
+      "p01": -5.6746,
+      "p05": -2.8449,
+      "p95": 2.6485,
+      "p99": 4.7358,
+      "hist": [
+        14119,
+        2143,
+        2618,
+        2960,
+        3717,
+        4410,
+        5507,
+        7186,
+        9240,
+        12000,
+        15886,
+        21304,
+        29133,
+        39115,
+        51494,
+        67604,
+        84510,
+        101627,
+        115648,
+        124698,
+        124433,
+        117381,
+        103677,
+        86721,
+        68843,
+        52953,
+        40174,
+        29715,
+        21508,
+        15723,
+        11767,
+        8752,
+        6552,
+        4836,
+        3829,
+        3053,
+        2389,
+        1921,
+        1500,
+        7877
+      ],
+      "hist_range": [
+        -6.0,
+        6.0
+      ]
+    }
+  },
+  "ranges": {
+    "delta_ndvi": 0.3,
+    "delta_nbr": 0.3,
+    "delta_vv_db": 6.0
+  },
+  "cropland_frac": 0.1836,
+  "flags": [
+    {
+      "key": "ndvi_loss",
+      "label": "Strong vegetation loss (ΔNDVI)",
+      "color": "#d7301f",
+      "frac": 0.00099
+    },
+    {
+      "key": "nbr_drop",
+      "label": "Strong burn-index drop (ΔNBR)",
+      "color": "#fd8d3c",
+      "frac": 0.00076
+    },
+    {
+      "key": "sar_rise",
+      "label": "Radar backscatter rise (ΔVV)",
+      "color": "#2171b5",
+      "frac": 0.00057
+    },
+    {
+      "key": "sar_fall",
+      "label": "Radar backscatter fall (ΔVV)",
+      "color": "#6a51a3",
+      "frac": 0.00205
+    }
+  ],
+  "flag_any_frac": 0.00373,
+  "flag_rule": {
+    "robust_z": 3.5,
+    "min_change": {
+      "ndvi": -0.35,
+      "nbr": -0.35,
+      "vv": 6.0
+    },
+    "min_patch_px": 12,
+    "min_patch_ha": 0.59,
+    "cropland_excluded": true,
+    "cropland_mask_setting": "on",
+    "cropland_source": "ESA WorldCover 2021"
+  },
+  "classes": [
+    {
+      "class": 0,
+      "frac": 0.2416,
+      "ndvi": 0.76,
+      "nbr": 0.56,
+      "ndbi": -0.56,
+      "vv_db": -8.277,
+      "ratio_db": 5.739,
+      "color": "#4e79a7"
+    },
+    {
+      "class": 1,
+      "frac": 0.1779,
+      "ndvi": 0.19,
+      "nbr": -0.0,
+      "ndbi": 0.0,
+      "vv_db": -6.017,
+      "ratio_db": 6.789,
+      "color": "#f28e2b"
+    },
+    {
+      "class": 2,
+      "frac": 0.0455,
+      "ndvi": 0.177,
+      "nbr": -0.013,
+      "ndbi": 0.013,
+      "vv_db": -1.258,
+      "ratio_db": 12.759,
+      "color": "#59a14f"
+    },
+    {
+      "class": 3,
+      "frac": 0.264,
+      "ndvi": 0.519,
+      "nbr": 0.275,
+      "ndbi": -0.275,
+      "vv_db": -9.014,
+      "ratio_db": 6.071,
+      "color": "#e15759"
+    },
+    {
+      "class": 4,
+      "frac": 0.271,
+      "ndvi": 0.281,
+      "nbr": 0.065,
+      "ndbi": -0.065,
+      "vv_db": -10.667,
+      "ratio_db": 6.618,
+      "color": "#b07aa1"
+    }
+  ],
+  "status": "ok",
+  "missing": [],
+  "layers": {
+    "s2_baseline_tc": "s2_baseline_tc.png",
+    "s2_recent_tc": "s2_recent_tc.png",
+    "s2_baseline": "s2_baseline.png",
+    "s2_recent": "s2_recent.png",
+    "s1_baseline": "s1_baseline.png",
+    "s1_recent": "s1_recent.png",
+    "delta_ndvi": "delta_ndvi.png",
+    "delta_nbr": "delta_nbr.png",
+    "delta_vv_db": "delta_vv_db.png",
+    "flags": "flags.png",
+    "classes": "classes.png"
+  },
+  "min_valid_frac": 1.0,
+  "checked": "2026-12-04T01:25:57Z"
+}
