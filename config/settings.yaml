@@ -31,8 +31,16 @@ aois:
     label: Gaza Strip
     center: [34.39, 31.41]
     half_size_deg: 0.20      # cropland inside the strip is flagged (cropland_mask_off below)
+    # Pre-war baseline: the recent window's calendar dates in 2022 (season-matched, before
+    # 7 Oct 2023), so the change layers show the cumulative damage, not just the last year.
+    baseline_year: 2022
+    window_note: Pre-war baseline (same dates in 2022)
 
-# Satellite change detection.
+# Satellite change detection. A watch area may override the comparison windows:
+#   recent: {start, end}      replaces the recent window
+#   baseline: {start, end}    replaces the baseline window
+#   baseline_year: YYYY       baseline = the recent window's calendar dates in that year
+#   window_note: text         shown with the area in the Change Lab
 sentinel:
   stac: https://planetarycomputer.microsoft.com/api/stac/v1
   collections:

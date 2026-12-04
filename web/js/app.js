@@ -207,7 +207,7 @@ function renderAbout(root) {
       <li><b>Satellite</b>: Copernicus Sentinel-2 L2A and Sentinel-1 RTC via <a href="https://planetarycomputer.microsoft.com" target="_blank" rel="noopener">Microsoft Planetary Computer</a>.</li>
       <li><b>Hormuz status</b>: <a href="https://straits.live" target="_blank" rel="noopener">straits.live</a>.</li></ul></div>
     <div class="panel-section"><h3>Satellite change screening</h3><ul class="small" style="padding-left:18px;margin:0">
-      <li>Median composites for a baseline and a recent window. By default the windows are the same calendar dates one year apart, to control for season.</li>
+      <li>Median composites for a baseline and a recent window. By default the windows are the same calendar dates one year apart, to control for season. An area can have its own windows; the Gaza Strip compares against the same dates in 2022, before the war.</li>
       <li>Sentinel-2: clouds, shadow, cirrus and snow masked per pixel (SCL); the processing-baseline 04.00 offset is removed. Indices: NDVI, NBR, NDBI.</li>
       <li>Sentinel-1: median γ⁰ VV/VH in dB. ΔVV = recent − baseline.</li>
       <li>Both windows are warped onto one grid; areas with too little valid overlap are flagged rather than reported.</li>

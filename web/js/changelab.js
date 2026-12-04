@@ -15,6 +15,13 @@ const PAIRS = {   // swipe pairs: baseline ↔ recent
   s2_baseline_tc: "s2_recent_tc", s2_recent_tc: "s2_baseline_tc", s2_baseline: "s2_recent",
   s2_recent: "s2_baseline", s1_baseline: "s1_recent", s1_recent: "s1_baseline",
 };
+
+// An area with its own comparison windows (e.g. a pre-war baseline) says so in the list.
+function ownWindows(x, idx) {
+  const same = (w, v) => w?.start === v?.start && w?.end === v?.end;
+  if (!x.baseline || (same(x.baseline, idx.baseline) && same(x.recent, idx.recent))) return "";
+  return `<div class="m">${x.note ? `<b>${esc(x.note)}</b>: ` : ""}baseline ${esc(x.baseline.start)} → ${esc(x.baseline.end)} vs recent ${esc(x.recent?.start)} → ${esc(x.recent?.end)}</div>`;
+}
 const DELTA_META = {
   delta_ndvi: { label: "ΔNDVI", scheme: "RdYlGn", unit: "", d: 2, neg: "vegetation loss", pos: "vegetation gain" },
   delta_nbr: { label: "ΔNBR", scheme: "RdYlGn", unit: "", d: 2, neg: "burn / bare-soil signal", pos: "recovery" },
@@ -338,7 +345,7 @@ export class ChangeLab {
       const flagFrac = x.flag_any_frac ?? (x.flags || []).reduce((t, f) => t + (f.frac || 0), 0);
       return `<div class="item ${a?.id === x.id ? "selected" : ""}" data-aoi="${esc(x.id)}">
         <div class="t"><span>${esc(x.label)}</span>${statusBadge(x.status)}</div>
-        <div class="m">${esc(x.source)} · ΔNDVI ${fmt.signed(s.delta_ndvi?.mean, 3)} · ΔVV ${fmt.signed(s.delta_vv_db?.mean, 2)} dB${x.flags ? ` · flagged ${fmt.pct(flagFrac, 1)}` : ""}</div></div>`;
+        <div class="m">${esc(x.source)} · ΔNDVI ${fmt.signed(s.delta_ndvi?.mean, 3)} · ΔVV ${fmt.signed(s.delta_vv_db?.mean, 2)} dB${x.flags ? ` · flagged ${fmt.pct(flagFrac, 1)}` : ""}</div>${ownWindows(x, idx)}</div>`;
     }).join("");
     body.innerHTML = `<div class="muted small" style="margin-bottom:8px">Baseline <b>${esc(idx.baseline?.start)} → ${esc(idx.baseline?.end)}</b> vs recent
       <b>${esc(idx.recent?.start)} → ${esc(idx.recent?.end)}</b> (${idx.mode === "auto" ? "same dates one year apart" : "fixed windows"}).</div>
