@@ -90,6 +90,32 @@ def windows(scfg: dict) -> tuple[dict, dict]:
             {"start": start.isoformat(), "end": end.isoformat()})
 
 
+def area_windows(a: dict, base: dict, rec: dict) -> tuple[dict, dict]:
+    """Per-area windows for a watch area. `recent: {start, end}` replaces the recent window.
+    `baseline: {start, end}` replaces the baseline; `baseline_year: YYYY` keeps the recent
+    window's calendar dates but moves them to that year (season-matched, e.g. pre-war)."""
+    r = dict(a["recent"]) if a.get("recent") else dict(rec)
+    if a.get("baseline"):
+        b = dict(a["baseline"])
+    elif a.get("baseline_year"):
+        y = int(a["baseline_year"])
+
+        def to_year(iso: str, shift: int) -> str:
+            d = date.fromisoformat(iso)
+            try:
+                return d.replace(year=d.year + shift).isoformat()
+            except ValueError:      # 29 Feb
+                return d.replace(year=d.year + shift, day=28).isoformat()
+        shift = y - date.fromisoformat(r["start"]).year   # same shift for both ends keeps the span
+        b = {"start": to_year(r["start"], shift), "end": to_year(r["end"], shift)}
+    else:
+        b = dict(base)
+    for w in (b, r):
+        if w["start"] >= w["end"]:
+            raise ValueError(f"{a['id']}: window start {w['start']} is not before end {w['end']}")
+    return b, r
+
+
 # ── STAC search ──────────────────────────────────────────────────────────────
 
 def open_catalog(url: str):
@@ -661,9 +687,13 @@ def main() -> None:
         write_index(out_root, list(existing.values()), base, rec, scfg)
         return
 
-    aois = [AOI(a["id"], a.get("label", a["id"]), tuple(a["center"]), float(a["half_size_deg"]),
-                mask_cropland=bool(a.get("mask_cropland", True)))
-            for a in cfg["aois"]]
+    aois = []
+    for a in cfg["aois"]:
+        ab, ar = area_windows(a, base, rec)
+        aois.append(AOI(a["id"], a.get("label", a["id"]), tuple(a["center"]), float(a["half_size_deg"]),
+                        note=a.get("window_note", ""),
+                        baseline=ab if ab != base else None, recent=ar if ar != rec else None,
+                        mask_cropland=bool(a.get("mask_cropland", True))))
     if not args.no_hotspots and int(scfg.get("hotspot_aois", 0)) > 0:
         news = read_json(DATA_DIR / "live" / "news.json", {}) or {}
         hs_half = float(scfg.get("hotspot_half_size_deg", 0.12))
@@ -683,12 +713,12 @@ def main() -> None:
     for i, aoi in enumerate(aois, 1):
         log.info("[%d/%d] %s %s", i, len(aois), aoi.id, aoi.bbox)
         try:
-            metas[aoi.id] = analyse(catalog, aoi, base, rec, scfg, out_root)
+            metas[aoi.id] = analyse(catalog, aoi, aoi.baseline or base, aoi.recent or rec, scfg, out_root)
         except Exception as exc:  # noqa: BLE001 — one AOI failing must not stop the run
             log.exception("%s failed", aoi.id)
             metas[aoi.id] = {"id": aoi.id, "label": aoi.label, "source": aoi.source,
                              "center": list(aoi.center), "half_size_deg": aoi.half_size_deg,
-                             "baseline": base, "recent": rec, "status": "error",
+                             "baseline": aoi.baseline or base, "recent": aoi.recent or rec, "status": "error",
                              "error": str(exc)[:300], "generated": utc_now_iso()}
 
     # Keep recent ad-hoc requests (30 days); drop hotspot AOIs that fell out of the top list.
